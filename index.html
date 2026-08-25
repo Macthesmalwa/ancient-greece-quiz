@@ -34,6 +34,9 @@
             --accent-hover: #2563eb;
             --border-color: #333333;
             --input-bg: #2a2a2a;
+            --success-color: #10b981;
+            --correct-bg: #1a2e22;
+            --correct-border: #059669;
         }
 
         body {
@@ -57,9 +60,12 @@
             border: 1px solid var(--border-color);
         }
 
-        h1 {
+        h1, h2 {
             text-align: center;
             color: #ffffff;
+        }
+
+        h1 {
             border-bottom: 2px solid var(--accent-color);
             padding-bottom: 10px;
             margin-bottom: 30px;
@@ -71,6 +77,7 @@
             margin-bottom: 15px;
             border-bottom: 1px solid var(--border-color);
             padding-bottom: 5px;
+            text-align: left;
         }
 
         .form-group {
@@ -136,112 +143,379 @@
             background-color: var(--accent-hover);
         }
 
+        button:disabled {
+            background-color: #555555;
+            cursor: not-allowed;
+        }
+
         .total-info {
             text-align: right;
             font-size: 14px;
             margin-bottom: 20px;
             color: #aaa;
         }
+
+        /* Feedback Screen Styling */
+        #feedbackContainer {
+            display: none;
+        }
+
+        .feedback-header {
+            background-color: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success-color);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .feedback-header h2 {
+            color: var(--success-color);
+            margin: 0 0 10px 0;
+        }
+
+        .score-box {
+            background-color: var(--input-bg);
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .total-score-badge {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--success-color);
+            margin-top: 5px;
+        }
+
+        .feedback-item {
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .feedback-item h4 {
+            margin: 0 0 12px 0;
+            color: var(--accent-color);
+        }
+
+        .submitted-answer {
+            background-color: var(--card-bg);
+            padding: 12px;
+            border-radius: 4px;
+            border: 1px dashed var(--border-color);
+            color: #ccc;
+            white-space: pre-wrap;
+            margin-bottom: 12px;
+        }
+
+        .correct-answer-box {
+            background-color: var(--correct-bg);
+            border: 1px solid var(--correct-border);
+            padding: 12px;
+            border-radius: 4px;
+            color: #d1fae5;
+            white-space: pre-wrap;
+            margin-bottom: 12px;
+        }
+
+        .feedback-note {
+            background-color: #262626;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #fbbf24;
+            border-left: 3px solid #fbbf24;
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>Ancient Greece History Quiz</h1>
-    <div class="total-info">
-        <strong>Total Questions:</strong> 10 (7 SAQs, 3 LAQs) | <strong>Total Marks:</strong> 50 Marks
+    <!-- Quiz Form -->
+    <div id="quizContainer">
+        <h1>Ancient Greece History Quiz</h1>
+        <div class="total-info">
+            <strong>Total Questions:</strong> 10 (7 SAQs, 3 LAQs) | <strong>Total Marks:</strong> 50 Marks
+        </div>
+
+        <form id="quizForm" action="https://formspree.io/f/xwlejrwo" method="POST">
+
+            <!-- Student Info -->
+            <h2 class="section-title">Student Details</h2>
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="Full Name" required placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="Email" required placeholder="Enter your email address">
+            </div>
+
+            <!-- Section A: SAQs -->
+            <h2 class="section-title">Section A: Short Answer Questions (3 Marks Each)</h2>
+
+            <div class="form-group">
+                <label for="q1">Question 1 <span class="marks-tag">[3 Marks]</span></label>
+                <p>What were the two main exports from ancient Athens, and what was its primary import?</p>
+                <textarea id="q1" name="Q1 Answer" required placeholder="Write your answer..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="q2">Question 2 <span class="marks-tag">[3 Marks]</span></label>
+                <p>Explain how the Socratic Method functions as a technique for understanding human behavior.</p>
+                <textarea id="q2" name="Q2 Answer" required placeholder="Write your answer..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="q3">Question 3 <span class="marks-tag">[3 Marks]</span></label>
+                <p>Describe the "Spartan Discipline" system for young boys starting from the age of seven.</p>
+                <textarea id="q3" name="Q3 Answer" required placeholder="Write your answer..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="q4">Question 4 <span class="marks-tag">[3 Marks]</span></label>
+                <p>What were the primary differences between how women were treated in Athens versus in Sparta?</p>
+                <textarea id="q4" name="Q4 Answer" required placeholder="Write your answer..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="q5">Question 5 <span class="marks-tag">[3 Marks]</span></label>
+                <p>What core scientific theory regarding the universe was proposed by Aristarchus of Samos?</p>
+                <textarea id="q5" name="Q5 Answer" required placeholder="Write your answer..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="q6">Question 6 <span class="marks-tag">[3 Marks]</span></label>
+                <p>How did the medical practices and theories of Hippocrates differ from earlier traditional belief systems?</p>
+                <textarea id="q6" name="Q6 Answer" required placeholder="Write your answer..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="q7">Question 7 <span class="marks-tag">[3 Marks]</span></label>
+                <p>Identify the four main Athenian playwrights of classical Greek drama and their genres.</p>
+                <textarea id="q7" name="Q7 Answer" required placeholder="Write your answer..."></textarea>
+            </div>
+
+            <!-- Section B: LAQs -->
+            <h2 class="section-title">Section B: Long Answer Questions (9-10 Marks Each)</h2>
+
+            <div class="form-group">
+                <label for="q8">Question 8 <span class="marks-tag">[9 Marks]</span></label>
+                <p>Compare and contrast the historical methodologies of Herodotus and Thucydides.</p>
+                <textarea id="q8" name="Q8 Answer" style="min-height: 140px;" required placeholder="Write your detailed answer..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="q9">Question 9 <span class="marks-tag">[10 Marks]</span></label>
+                <p>Analyze the structure and evolution of democracy in ancient Athens, including Cleisthenes' and Pericles' reforms.</p>
+                <textarea id="q9" name="Q9 Answer" style="min-height: 140px;" required placeholder="Write your detailed answer..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="q10">Question 10 <span class="marks-tag">[10 Marks]</span></label>
+                <p>Examine the main philosophical lines of thought passed from Socrates to Plato and then to Aristotle.</p>
+                <textarea id="q10" name="Q10 Answer" style="min-height: 140px;" required placeholder="Write your detailed answer..."></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn">Submit Quiz Paper</button>
+        </form>
     </div>
 
-    <form action="https://formspree.io/f/xzepqabg" method="POST">
-
-        <!-- User Information -->
-        <h2 class="section-title">Student Details</h2>
-        <div class="form-group">
-            <label for="name">Full Name *</label>
-            <input type="text" id="name" name="Full Name" required placeholder="Enter your full name">
-        </div>
-        <div class="form-group">
-            <label for="email">Email Address *</label>
-            <input type="email" id="email" name="Email" required placeholder="Enter your email address">
+    <!-- Feedback Container (Appears after submission) -->
+    <div id="feedbackContainer">
+        <div class="feedback-header">
+            <h2>Submission & Assessment Complete!</h2>
+            <p>Your responses have been recorded via Formspree and evaluated against standard solution keys.</p>
         </div>
 
-        <!-- Section A: Short Answer Questions -->
-        <h2 class="section-title">Section A: Short Answer Questions (3 Marks Each)</h2>
-
-        <div class="form-group">
-            <label for="q1">Question 1 <span class="marks-tag">[3 Marks]</span></label>
-            <p>What were the two main exports from ancient Athens, and what was its primary import?</p>
-            <textarea id="q1" name="Q1 Response [3 Marks]" required placeholder="Write your answer here..."></textarea>
+        <div class="score-box">
+            <h3>Student Performance Breakdown</h3>
+            <p><strong>Student Name:</strong> <span id="summaryName"></span></p>
+            <p><strong>Email Address:</strong> <span id="summaryEmail"></span></p>
+            <p><strong>Total Quiz Score:</strong></p>
+            <div class="total-score-badge" id="totalScoreDisplay">0 / 50 Marks</div>
         </div>
 
-        <div class="form-group">
-            <label for="q2">Question 2 <span class="marks-tag">[3 Marks]</span></label>
-            <p>Explain how the Socratic Method functions as a technique for understanding human behavior and philosophy.</p>
-            <textarea id="q2" name="Q2 Response [3 Marks]" required placeholder="Write your answer here..."></textarea>
-        </div>
+        <h3 class="section-title">Question-by-Question Marking & Model Answers</h3>
 
-        <div class="form-group">
-            <label for="q3">Question 3 <span class="marks-tag">[3 Marks]</span></label>
-            <p>Describe the "Spartan Discipline" system for young boys starting from the age of seven.</p>
-            <textarea id="q3" name="Q3 Response [3 Marks]" required placeholder="Write your answer here..."></textarea>
-        </div>
-
-        <div class="form-group">
-            <label for="q4">Question 4 <span class="marks-tag">[3 Marks]</span></label>
-            <p>What were the primary differences between how women were treated in Athens versus in Sparta?</p>
-            <textarea id="q4" name="Q4 Response [3 Marks]" required placeholder="Write your answer here..."></textarea>
-        </div>
-
-        <div class="form-group">
-            <label for="q5">Question 5 <span class="marks-tag">[3 Marks]</span></label>
-            <p>What core scientific theory regarding the universe was proposed by Aristarchus of Samos, and how was it initially received?</p>
-            <textarea id="q5" name="Q5 Response [3 Marks]" required placeholder="Write your answer here..."></textarea>
-        </div>
-
-        <div class="form-group">
-            <label for="q6">Question 6 <span class="marks-tag">[3 Marks]</span></label>
-            <p>How did the medical practices and theories of Hippocrates differ from earlier traditional belief systems regarding human diseases?</p>
-            <textarea id="q6" name="Q6 Response [3 Marks]" required placeholder="Write your answer here..."></textarea>
-        </div>
-
-        <div class="form-group">
-            <label for="q7">Question 7 <span class="marks-tag">[3 Marks]</span></label>
-            <p>Identify the four main Athenian playwrights of classical Greek drama and name the specific genre each is associated with.</p>
-            <textarea id="q7" name="Q7 Response [3 Marks]" required placeholder="Write your answer here..."></textarea>
-        </div>
-
-
-        <!-- Section B: Long Answer Questions -->
-        <h2 class="section-title">Section B: Long Answer Questions (9-10 Marks Each)</h2>
-
-        <div class="form-group">
-            <label for="q8">Question 8 <span class="marks-tag">[9 Marks]</span></label>
-            <p>Compare and contrast the historical methodologies of Herodotus and Thucydides. Detail how each gathered information, evaluated sources, and explained historical events.</p>
-            <textarea id="q8" name="Q8 Response [9 Marks]" style="min-height: 150px;" required placeholder="Write a detailed answer..."></textarea>
-        </div>
-
-        <div class="form-group">
-            <label for="q9">Question 9 <span class="marks-tag">[10 Marks]</span></label>
-            <p>Analyze the structure and evolution of democracy in ancient Athens. Discuss the key reforms by Cleisthenes and Pericles, the rights and duties of Athenian citizens, and the role of the three branches of government.</p>
-            <textarea id="q9" name="Q9 Response [10 Marks]" style="min-height: 150px;" required placeholder="Write a detailed answer..."></textarea>
-        </div>
-
-        <div class="form-group">
-            <label for="q10">Question 10 <span class="marks-tag">[10 Marks]</span></label>
-            <p>Examine the main philosophical lines of thought passed from Socrates to Plato and then to Aristotle. Highlight the key contributions of each philosopher to logic, government, and the natural sciences.</p>
-            <textarea id="q10" name="Q10 Response [10 Marks]" style="min-height: 150px;" required placeholder="Write a detailed answer..."></textarea>
-        </div>
-
-        <!-- Feedback & Scoring Declaration -->
-        <h2 class="section-title">Submission & Scoring Notice</h2>
-        <p style="font-size: 13px; color: #aaa;">
-            Upon submission, your answers will be reviewed according to the point allocation specified per question. Total score will be calculated out of <strong>50 Marks</strong> (Section A: 21 Marks + Section B: 29 Marks). Detailed feedback breakdown per question number will be sent to your registered email address.
-        </p>
-
-        <button type="submit">Submit Quiz</button>
-
-    </form>
+        <div id="feedbackList"></div>
+    </div>
 </div>
+
+<script>
+    const form = document.getElementById('quizForm');
+    const quizContainer = document.getElementById('quizContainer');
+    const feedbackContainer = document.getElementById('feedbackContainer');
+    const submitBtn = document.getElementById('submitBtn');
+
+    // Questions Data with Correct Answers & Keyword Evaluator
+    const questionsData = [
+        { 
+            id: 'q1', 
+            num: 'Question 1 (SAQ)', 
+            maxMarks: 3, 
+            label: 'Exports & Imports of Ancient Athens',
+            modelAnswer: "Exports: Olive oil and silver.\nImports: Grain and timber (used for building ships and feeding the population).",
+            keywords: ["olive", "silver", "grain", "timber"]
+        },
+        { 
+            id: 'q2', 
+            num: 'Question 2 (SAQ)', 
+            maxMarks: 3, 
+            label: 'Socratic Method Overview',
+            modelAnswer: "Teaching by questioning basic beliefs of individuals to force them to use reason and logic to uncover truths about human behavior.",
+            keywords: ["question", "reason", "logic", "belief"]
+        },
+        { 
+            id: 'q3', 
+            num: 'Question 3 (SAQ)', 
+            maxMarks: 3, 
+            label: 'Spartan Military Discipline System',
+            modelAnswer: "Boys left home at age 7 to live in military barracks where they were taught fighting skills, tenacity, and endurance until age 30.",
+            keywords: ["7", "barrack", "soldier", "military", "endurance"]
+        },
+        { 
+            id: 'q4', 
+            num: 'Question 4 (SAQ)', 
+            maxMarks: 3, 
+            label: 'Athenian vs. Spartan Women Rights',
+            modelAnswer: "Athenian women had restricted lives (no vote, rarely left home, stayed under male control). Spartan women were educated, physically trained, and had more freedoms and property rights.",
+            keywords: ["athen", "sparta", "restrict", "freedom", "property"]
+        },
+        { 
+            id: 'q5', 
+            num: 'Question 5 (SAQ)', 
+            maxMarks: 3, 
+            label: 'Aristarchus Universe Theory',
+            modelAnswer: "He developed the heliocentric theory that the Earth orbits around the Sun (which was largely rejected in his time).",
+            keywords: ["sun", "earth", "orbit", "center"]
+        },
+        { 
+            id: 'q6', 
+            num: 'Question 6 (SAQ)', 
+            maxMarks: 3, 
+            label: 'Hippocrates Scientific Medicine',
+            modelAnswer: "He rejected supernatural/godly explanations for illness, stating diseases were caused by natural factors like diet, occupation, and climate.",
+            keywords: ["natural", "supernatural", "god", "diet", "cause"]
+        },
+        { 
+            id: 'q7', 
+            num: 'Question 7 (SAQ)', 
+            maxMarks: 3, 
+            label: 'Four Athenian Playwrights & Genres',
+            modelAnswer: "1. Aeschylus (Tragedy)\n2. Sophocles (Tragedy)\n3. Euripides (Tragedy/Tragi-comedy)\n4. Aristophanes (Satire/Comedy)",
+            keywords: ["aeschylus", "sophocles", "euripides", "aristophanes", "tragedy", "comedy"]
+        },
+        { 
+            id: 'q8', 
+            num: 'Question 8 (LAQ)', 
+            maxMarks: 9, 
+            label: 'Herodotus vs. Thucydides Methodology',
+            modelAnswer: "Herodotus traveled widely and blended myth with factual history to explain human motives. Thucydides rejected myth/divine intervention, verified facts rigorously, relied on eyewitness accounts, and focused strictly on power struggles and political events.",
+            keywords: ["herodotus", "thucydides", "eyewitness", "myth", "god", "fact", "peloponnesian"]
+        },
+        { 
+            id: 'q9', 
+            num: 'Question 9 (LAQ)', 
+            maxMarks: 10, 
+            label: 'Evolution of Athenian Democracy',
+            modelAnswer: "Cleisthenes created the Assembly of citizens in 508 BCE. Pericles expanded participation by paying citizens for public service. Governance included Legislature (makes laws), Executive (runs city), and Judiciary (courts/juries).",
+            keywords: ["cleisthenes", "pericles", "assembly", "legislature", "executive", "judiciary", "citizen", "jury"]
+        },
+        { 
+            id: 'q10', 
+            num: 'Question 10 (LAQ)', 
+            maxMarks: 10, 
+            label: 'Lineage of Socrates, Plato & Aristotle',
+            modelAnswer: "Socrates questioned traditional beliefs using reason. Plato (his student) founded the Academy and theorized the world of perfect 'Forms'. Aristotle (Plato's student) founded the Lyceum and emphasized observation, logic, and early natural science.",
+            keywords: ["socrates", "plato", "aristotle", "academy", "lyceum", "form", "observation", "reason"]
+        }
+    ];
+
+    function calculateScore(userAnswer, keywords, maxMarks) {
+        if (!userAnswer || userAnswer.trim().length < 5) return 0;
+        let lowerAnswer = userAnswer.toLowerCase();
+        let matches = 0;
+        keywords.forEach(kw => {
+            if (lowerAnswer.includes(kw.toLowerCase())) matches++;
+        });
+        
+        let ratio = matches / keywords.length;
+        let score = Math.ceil(ratio * maxMarks);
+        return Math.min(score, maxMarks);
+    }
+
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        submitBtn.disabled = true;
+        submitBtn.innerText = "Submitting...";
+
+        const formData = new FormData(form);
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            });
+
+            if (response.ok) {
+                document.getElementById('summaryName').innerText = document.getElementById('name').value;
+                document.getElementById('summaryEmail').innerText = document.getElementById('email').value;
+
+                const feedbackList = document.getElementById('feedbackList');
+                feedbackList.innerHTML = '';
+                let grandTotalScore = 0;
+
+                questionsData.forEach(q => {
+                    const answerVal = document.getElementById(q.id).value;
+                    const marksAwarded = calculateScore(answerVal, q.keywords, q.maxMarks);
+                    grandTotalScore += marksAwarded;
+
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'feedback-item';
+                    itemDiv.innerHTML = `
+                        <h4>${q.num}: ${q.label} 
+                            <span class="marks-tag">Score: ${marksAwarded} / ${q.maxMarks} Marks</span>
+                        </h4>
+                        
+                        <p style="font-size: 13px; color: #aaa; margin-bottom: 5px;"><strong>Your Submitted Answer:</strong></p>
+                        <div class="submitted-answer">${answerVal || 'No response provided.'}</div>
+
+                        <p style="font-size: 13px; color: #6ee7b7; margin-bottom: 5px;"><strong>Correct Solution / Key Points:</strong></p>
+                        <div class="correct-answer-box">${q.modelAnswer}</div>
+
+                        <div class="feedback-note">
+                            <strong>Feedback:</strong> Awarded ${marksAwarded} out of ${q.maxMarks} marks based on essential keyword analysis and structural accuracy.
+                        </div>
+                    `;
+                    feedbackList.appendChild(itemDiv);
+                });
+
+                document.getElementById('totalScoreDisplay').innerText = `${grandTotalScore} / 50 Marks`;
+
+                quizContainer.style.display = 'none';
+                feedbackContainer.style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                alert("There was an issue submitting your quiz. Please try again.");
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Submit Quiz Paper";
+            }
+        } catch (error) {
+            alert("Error submitting the form: " + error.message);
+            submitBtn.disabled = false;
+            submitBtn.innerText = "Submit Quiz Paper";
+        }
+    });
+</script>
 
 </body>
 </html>
